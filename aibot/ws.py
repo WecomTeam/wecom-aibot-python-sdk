@@ -375,7 +375,7 @@ class WsConnectionManager:
         :raises RuntimeError: 连接未建立时
         """
         if self._ws and _ws_is_open(self._ws):
-            await self._ws.send(json.dumps(frame))
+            await self._ws.send(json.dumps(frame, ensure_ascii=False))
         else:
             raise RuntimeError("WebSocket not connected, unable to send data")
 
